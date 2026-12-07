@@ -52,7 +52,7 @@ function finish(){done=true;cv.style.opacity=0;setTimeout(()=>cv.remove(),800);$
 function burst(){const s=$('#sparkle'),c=s.getContext('2d'),r=(devicePixelRatio||1)*Math.max(1,s.clientWidth/240);s.width=240*r;s.height=220*r;c.scale(r,r);
   const ps=Array.from({length:70},()=>({x:120,y:110,vx:(Math.random()-.5)*7,vy:Math.random()*-7-1,s:Math.random()*3+1.5,c:['#b89a62','#7f8f6a','#d9a5a0','#e8d6a8'][Math.random()*4|0]}));
   let f=0;(function an(){c.clearRect(0,0,240,220);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;c.fillStyle=p.c;c.globalAlpha=Math.max(0,1-f/70);c.fillRect(p.x,p.y,p.s,p.s)});if(++f<70)requestAnimationFrame(an);else c.clearRect(0,0,240,220)})()}
-$('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of Nahid Khan & Sana Khan')+'&dates=20270330T043000Z/20270330T173000Z&location='+encodeURIComponent('The Rosewood Gardens, Motihari')+'&details='+encodeURIComponent('We can\'t wait to celebrate with you.');
+$('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of Sana Khan & Nahid Khan')+'&dates=20270330T043000Z/20270330T173000Z&location='+encodeURIComponent('The Rosewood Gardens, Motihari')+'&details='+encodeURIComponent('We can\'t wait to celebrate with you.');
 
 /* countdown */
 const cd=$('#cd');
