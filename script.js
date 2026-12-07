@@ -17,18 +17,54 @@ $('#mus').addEventListener('click',()=>playing?stopMusic():startMusic());
 
 /* open sequence */
 const gate=$('#gate');document.body.style.overflow='hidden';
+if('scrollRestoration' in history)history.scrollRestoration='manual';scrollTo(0,0);
+
+/* Curtain shapes. Each curtain is clipped by a polygon whose inner edge is a list of points.
+   Closed: the edge is a straight line at the centre of the stage.
+   Tied: the edge follows the outline of the tied drape beside the names
+   (same path as .hero .tied: M0 0h70 c-10 60-50 110-40 170 c3 40-10 90-30 130), so the
+   opening curtains finish exactly on top of the page's own curtains. */
+const bez=(p0,p1,p2,p3,t)=>{const u=1-t;return u*u*u*p0+3*u*u*t*p1+3*u*t*t*p2+t*t*t*p3};
+const DRAPE=[];/* [x 0..100, y 0..300] in the tied drape's viewBox */
+for(let i=0;i<=14;i++){const t=i/14;DRAPE.push([bez(70,60,20,30,t),bez(0,60,110,170,t)])}
+for(let i=1;i<=10;i++){const t=i/10;DRAPE.push([bez(30,33,20,0,t),bez(170,210,260,300,t)])}
+function shapes(side){
+  const c=$('.curtain.'+side),cr=c.getBoundingClientRect(),t=$('.hero .tied.'+side).getBoundingClientRect();
+  const cw=cr.width,ch=cr.height,x0=t.left-cr.left,y0=t.top-cr.top,W=t.width,H=t.height;
+  const mx=x=>side==='l'?x:cw-x; /* mirror for the right curtain */
+  const closed=[],tied=[];
+  const add=(cy,tx,ty)=>{closed.push([mx(cw),cy]);tied.push([tx,ty])}; /* tx is already in this curtain's coordinates */
+  add(0,mx(0),0);add(y0,mx(0),y0);
+  DRAPE.forEach(([u,v])=>{const y=y0+v/300*H;add(y,x0+(side==='l'?u/100*W:W-u/100*W),y)});
+  for(let i=1;i<=6;i++){const y=y0+H+(ch-y0-H)*i/6;add(y,mx(0),y)}
+  const poly=pts=>'polygon('+[[mx(0),0],...pts,[mx(0),ch]].map(([x,y])=>x.toFixed(1)+'px '+y.toFixed(1)+'px').join(',')+')';
+  return{c,closed:poly(closed),tied:poly(tied),squash:Math.min(1,.78*W/cw),
+    knot:{x:cr.left+x0+(side==='l'?.3*W:.7*W),y:cr.top+y0+172/300*H,w:.32*W,h:.04*H}};
+}
+function closeCurtains(){if(gate.classList.contains('part'))return;['l','r'].forEach(s=>{const k=shapes(s);k.c.style.clipPath=k.c.style.webkitClipPath=k.closed})}
+closeCurtains();addEventListener('resize',closeCurtains);
+function drawCurtains(){
+  const st=$('.stage').getBoundingClientRect();
+  ['l','r'].forEach(s=>{const k=shapes(s);
+    k.c.style.clipPath=k.c.style.webkitClipPath=k.closed;k.c.offsetWidth; /* make sure the closed shape is the starting point */
+    k.c.style.clipPath=k.c.style.webkitClipPath=k.tied;k.c.querySelector('.fab').style.transform='scaleX('+k.squash.toFixed(3)+')';
+    const b=$('.tieback.'+s).style;b.left=(k.knot.x-st.left-k.knot.w/2)+'px';b.top=(k.knot.y-st.top-k.knot.h/2)+'px';b.width=k.knot.w+'px';b.height=k.knot.h+'px'});
+}
 function openInvite(){
   if(gate.classList.contains('open'))return;
-  gate.classList.add('open');startMusic();$('#mus').hidden=false;
+  scrollTo(0,0);gate.classList.add('open');startMusic();$('#mus').hidden=false;
   const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
-  setTimeout(()=>gate.classList.add('part'),rm?0:1100);
-  setTimeout(()=>{gate.classList.add('gone');document.body.style.overflow=''},rm?50:2700);
-  setTimeout(()=>gate.remove(),rm?100:3700);
+  /* doors swing open (1.4s) → closed curtains hold → drawn aside into the tied drapes (2.6s)
+     → tiebacks appear → overlay hands over to the page's own curtains */
+  setTimeout(()=>{gate.classList.add('part');drawCurtains()},rm?0:1900);
+  setTimeout(()=>gate.classList.add('tied'),rm?0:4200);
+  setTimeout(()=>gate.classList.add('gone'),rm?50:4700);
+  setTimeout(()=>{gate.remove();document.body.style.overflow=''},rm?100:5500);
 }
 $('#seal').addEventListener('click',openInvite);
 
 /* reveal on scroll */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:0,rootMargin:'0px 0px -6% 0px'});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
 /* scratch card */
@@ -56,8 +92,27 @@ $('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&tex
 
 /* countdown */
 const cd=$('#cd');
-function tickCd(){let ms=Math.max(0,WEDDING-new Date());const u=[['Days',864e5],['Hours',36e5],['Mins',6e4],['Secs',1e3]];
-  cd.innerHTML=u.map(([l,v])=>{const n=Math.floor(ms/v);ms-=n*v;return`<div><b>${String(n).padStart(2,'0')}</b><span>${l}</span></div>`}).join('')}
+const U=[['Days',864e5],['Hours',36e5],['Mins',6e4],['Secs',1e3]];
+cd.innerHTML=U.map(([l])=>`<div><b>00</b><span>${l}</span></div>`).join('');
+const cdNums=[...cd.querySelectorAll('b')];
+function tickCd(){let ms=Math.max(0,WEDDING-new Date());
+  U.forEach(([,v],i)=>{const n=Math.floor(ms/v);ms-=n*v;const t=String(n).padStart(2,'0');if(cdNums[i].textContent!==t)cdNums[i].textContent=t})}
 tickCd();setInterval(tickCd,1000);
 
+}
+
+/* ---- 3D depth: card tilt (the hero parallax lives in styles.css) ---- */
+{
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+if(!reduce){
+  /* tilt event cards under a mouse pointer */
+  if(matchMedia('(hover:hover) and (pointer:fine)').matches){
+    document.querySelectorAll('.ev article').forEach(el=>{
+      el.addEventListener('pointermove',e=>{const b=el.getBoundingClientRect(),x=(e.clientX-b.left)/b.width-.5,y=(e.clientY-b.top)/b.height-.5;
+        el.style.transform='perspective(700px) rotateX('+(-y*8).toFixed(2)+'deg) rotateY('+(x*10).toFixed(2)+'deg) translateZ(6px)';
+        el.style.boxShadow='inset 0 1px 0 #fff,'+(-x*14).toFixed(1)+'px '+(14-y*10).toFixed(1)+'px 26px -8px rgba(80,65,35,.35)'});
+      el.addEventListener('pointerleave',()=>{el.style.transform='';el.style.boxShadow=''});
+    });
+  }
+}
 }

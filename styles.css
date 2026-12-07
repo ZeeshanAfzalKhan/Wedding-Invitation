@@ -23,11 +23,17 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 #gate{position:fixed;inset:0;z-index:50;display:flex;justify-content:center;pointer-events:auto}
 #gate.gone{pointer-events:none}
 .stage{position:relative;width:100%;max-width:var(--card-w);height:100%;overflow:hidden}
-.curtain{position:absolute;top:0;bottom:0;width:52%;background:
+/* Opening curtains: drawn aside into the tied drapes beside the names (shape set in script.js) */
+.curtain{position:absolute;top:0;bottom:0;width:52%;overflow:hidden;transition:clip-path 2.6s cubic-bezier(.65,0,.3,1),-webkit-clip-path 2.6s cubic-bezier(.65,0,.3,1);will-change:clip-path}
+.curtain.l{left:0}.curtain.r{right:0}
+.curtain .fab{position:absolute;inset:0;background:
   repeating-linear-gradient(90deg,rgba(0,0,0,.07) 0 3px,transparent 3px 22px,rgba(255,255,255,.35) 22px 26px,transparent 26px 34px),
-  linear-gradient(#f1e6d2,#e6d6bb);transition:transform 1.8s cubic-bezier(.6,0,.2,1),border-radius 1.8s}
-.curtain.l{left:0;transform-origin:left top;box-shadow:inset -10px 0 20px rgba(120,95,60,.2)}
-.curtain.r{right:0;transform-origin:right top;box-shadow:inset 10px 0 20px rgba(120,95,60,.2)}
+  linear-gradient(#f1e6d2,#e6d6bb);transition:transform 2.6s cubic-bezier(.65,0,.3,1)}
+.curtain.l .fab{transform-origin:left center;box-shadow:inset -12px 0 22px rgba(120,95,60,.25)}
+.curtain.r .fab{transform-origin:right center;box-shadow:inset 12px 0 22px rgba(120,95,60,.25)}
+.tieback{position:absolute;border-radius:50%;background:radial-gradient(circle at 40% 35%,#dcc292,#c7ab78 60%,#a98c58);
+  box-shadow:0 2px 3px rgba(80,60,30,.3);opacity:0;transform:scale(.3);transition:opacity .45s ease,transform .45s cubic-bezier(.3,1.6,.5,1)}
+#gate.tied .tieback{opacity:1;transform:none}
 .door{position:absolute;top:0;bottom:0;width:50%;background-color:var(--sage);
   background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='140' viewBox='0 0 120 140'%3E%3Cg fill='none' stroke='%23a3b08f' stroke-width='1.1' opacity='.75'%3E%3Cpath d='M20 130C40 95 55 70 95 20'/%3E%3Cpath d='M40 100c-12-2-20-10-22-20 10 0 20 8 22 20zM52 82c4-12 13-18 24-18-2 11-12 18-24 18zM64 62c-10-6-14-16-12-26 9 4 14 14 12 26zM78 44c6-10 16-14 26-12-5 9-15 13-26 12z'/%3E%3C/g%3E%3C/svg%3E"),
   linear-gradient(160deg,#8d9d77,#6f7f5b);background-blend-mode:normal;transition:transform 1.3s cubic-bezier(.7,0,.25,1)}
@@ -40,8 +46,8 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 .hint{position:absolute;left:0;right:0;bottom:calc(9% + env(safe-area-inset-bottom));text-align:center;color:#eee6d2;font-size:15px;letter-spacing:.2em;z-index:3;transition:opacity .5s}
 #gate.open .door.l{transform:translateX(-102%)}#gate.open .door.r{transform:translateX(102%)}
 #gate.open .seal{opacity:0;transform:scale(.6)}#gate.open .hint{opacity:0}
-#gate.part .curtain.l{transform:translateX(-62%) scaleX(.45)}#gate.part .curtain.r{transform:translateX(62%) scaleX(.45)}
-#gate.gone{opacity:0;transition:opacity .8s .2s}
+
+#gate.gone{opacity:0;transition:opacity .7s ease}
 
 .hero{position:relative;padding:0 0 0;text-align:center;background:linear-gradient(#f3e9d8,var(--paper) 60%)}
 .valance{display:block;width:100%;height:auto}
@@ -159,4 +165,65 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
   .btn{transition:background .25s,transform .25s}
   .btn:hover{background:var(--sage-d);transform:translateY(-1px)}
   .music:hover{background:#fff}
+}
+
+/* ============ 3D DEPTH ============ */
+/* Envelope doors swing open towards the guest */
+.stage{perspective:1600px;perspective-origin:50% 45%}
+.door{backface-visibility:hidden;transition:transform 1.4s cubic-bezier(.6,0,.25,1),opacity .5s ease .9s}
+.door.l{transform-origin:left center}.door.r{transform-origin:right center}
+#gate.open .door.l{transform:rotateY(-105deg);opacity:0}
+#gate.open .door.r{transform:rotateY(105deg);opacity:0}
+.door::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,0),rgba(0,0,0,.25));opacity:0;transition:opacity 1.2s}
+.door.r::before{background:linear-gradient(270deg,rgba(0,0,0,0),rgba(0,0,0,.25))}
+#gate.open .door::before{opacity:1}
+
+/* Raised wax seal */
+.seal svg{filter:drop-shadow(0 2px 1px rgba(70,50,20,.35)) drop-shadow(0 12px 16px rgba(30,35,15,.4))}
+
+/* Letterpress and embossed text */
+.names{text-shadow:0 1px 0 rgba(255,255,255,.9),0 3px 6px rgba(60,70,48,.2)}
+.amp{text-shadow:0 1px 0 rgba(255,255,255,.8),0 2px 4px rgba(120,95,50,.25)}
+.sec h2{text-shadow:0 1px 0 rgba(255,255,255,.85),0 2px 4px rgba(60,70,48,.12)}
+.cd b,.ev .day b,.under .d{text-shadow:0 1px 0 #fff}
+.foot .script{text-shadow:0 2px 0 rgba(0,0,0,.18),0 6px 12px rgba(0,0,0,.18)}
+
+/* Sections tilt up into place */
+.reveal{transform:perspective(1000px) rotateX(8deg) translateY(24px);transform-origin:50% 0;transition:opacity 1s cubic-bezier(.22,.61,.36,1),transform 1s cubic-bezier(.22,.61,.36,1)}
+.reveal.in{transform:none}
+
+/* Raised paper tiles */
+.cd div,.ev article{background:linear-gradient(#fefbf4,#f4ead8);border-color:#e6d8bc;
+  box-shadow:inset 0 1px 0 #fff,inset 0 -1px 0 rgba(160,130,80,.12),0 1px 1px rgba(80,65,35,.08),0 8px 18px -6px rgba(80,65,35,.28)}
+.ev article{transition:transform .35s ease,box-shadow .35s ease;transform-style:preserve-3d;will-change:transform}
+
+/* Timeline beads */
+.tl li::before{background:radial-gradient(circle at 35% 30%,#fff,var(--paper) 60%,#e2d2b0);box-shadow:0 2px 3px rgba(60,70,48,.3)}
+
+/* Heart and map sit on the page */
+.scratch-wrap .under svg{filter:drop-shadow(0 10px 12px rgba(70,60,30,.28))}
+.map{transform:perspective(900px) rotateX(10deg);transform-origin:50% 100%;transition:transform .5s ease,box-shadow .5s ease;
+  box-shadow:0 2px 3px rgba(80,70,40,.12),0 22px 30px -10px rgba(80,70,40,.35)}
+.map:hover{transform:perspective(900px) rotateX(0)}
+
+/* Pressable buttons */
+.btn{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 4px 0 #252c1d,0 10px 16px -4px rgba(0,0,0,.3);transition:transform .15s,box-shadow .15s,background .25s}
+.btn:active{transform:translateY(3px);box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 1px 0 #252c1d,0 4px 8px -2px rgba(0,0,0,.3)}
+.music{box-shadow:inset 0 1px 0 #fff,0 3px 0 #cdbb93,0 8px 16px rgba(0,0,0,.2)}
+
+/* The card itself lifts off the background */
+@media (min-width:1100px){
+  .card{box-shadow:0 1px 0 rgba(255,255,255,.08),0 40px 80px -24px rgba(0,0,0,.65),0 12px 24px -8px rgba(0,0,0,.35)}
+}
+@media (prefers-reduced-motion:reduce){.reveal,.map{transform:none}}
+
+/* ============ HERO PARALLAX (runs on the browser's scrolling thread) ============ */
+.hero-text,.hero .tied{will-change:transform}
+@supports (animation-timeline:scroll()){
+  .hero-text{animation:heroDrift linear both;animation-timeline:scroll(root);animation-range:0 600px}
+  .hero .tied.l{animation:drapeL linear both;animation-timeline:scroll(root);animation-range:0 600px}
+  .hero .tied.r{animation:drapeR linear both;animation-timeline:scroll(root);animation-range:0 600px}
+  @keyframes heroDrift{to{transform:translateY(108px);opacity:0}}
+  @keyframes drapeL{from{transform:none}to{transform:translateX(-48px)}}
+  @keyframes drapeR{from{transform:scaleX(-1)}to{transform:translateX(48px) scaleX(-1)}}
 }

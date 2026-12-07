@@ -22,11 +22,13 @@
 <!-- ============ ENVELOPE + CURTAIN OVERLAY ============ -->
 <div id="gate" aria-label="Invitation envelope">
   <div class="stage">
-    <div class="curtain l"></div><div class="curtain r"></div>
+    <div class="curtain l"><div class="fab"></div></div><div class="curtain r"><div class="fab"></div></div>
+    <i class="tieback l"></i><i class="tieback r"></i>
     <div class="door l"></div><div class="door r"></div>
     <button class="seal" id="seal" aria-label="Tap to open the invitation">
       <svg viewBox="-80 -80 160 160">
-        <path id="scallop" fill="#efe1c6" stroke="#c7ab78" stroke-width="2" d=""/>
+        <defs><radialGradient id="sealg" cx=".38" cy=".32" r=".75"><stop offset="0" stop-color="#fbf3e2"/><stop offset=".55" stop-color="#efe1c6"/><stop offset="1" stop-color="#d9c39b"/></radialGradient></defs>
+        <path id="scallop" fill="url(#sealg)" stroke="#c7ab78" stroke-width="2" d=""/>
         <circle r="50" fill="none" stroke="#c7ab78" stroke-width="1.2" stroke-dasharray="2 4"/>
         <text y="-18" text-anchor="middle" font-family="Lora,serif" font-size="9.5" letter-spacing="2.5" fill="#7a6440">TAP TO OPEN</text>
         <text y="22" text-anchor="middle" font-family="Great Vibes,cursive" font-size="34" fill="#7a6440">S&amp;N</text>
@@ -46,12 +48,13 @@
     <path d="M0 18c20 0 30 40 60 40s40-40 60-40 30 40 60 40 40-40 60-40 30 40 60 40 40-40 60-40 30 40 60 40 40-40 60-40" fill="none" stroke="#c7ab78" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/>
   </svg>
   <svg class="tied l" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="#e8d8bc"/>
+    <defs><pattern id="drapeStr" patternUnits="userSpaceOnUse" width="9" height="300"><rect width="1.2" height="300" fill="rgba(0,0,0,.07)"/><rect x="5.8" width="1.1" height="300" fill="rgba(255,255,255,.4)"/></pattern><linearGradient id="drapeFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3cc"/><stop offset="1" stop-color="#e4d3b5"/></linearGradient></defs>
+    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="url(#drapeFill)"/><path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="url(#drapeStr)"/>
     <path d="M14 0c-4 80 14 150 6 300M34 0c-6 70 0 120 -6 170M52 0c-10 50-22 100-26 160" stroke="#d2bd98" stroke-width="2" fill="none"/>
     <ellipse cx="30" cy="172" rx="16" ry="6" fill="#c7ab78"/>
   </svg>
   <svg class="tied r" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
-    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="#e8d8bc"/>
+    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="url(#drapeFill)"/><path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="url(#drapeStr)"/>
     <path d="M14 0c-4 80 14 150 6 300M34 0c-6 70 0 120 -6 170M52 0c-10 50-22 100-26 160" stroke="#d2bd98" stroke-width="2" fill="none"/>
     <ellipse cx="30" cy="172" rx="16" ry="6" fill="#c7ab78"/>
   </svg>
