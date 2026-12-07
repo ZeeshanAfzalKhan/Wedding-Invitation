@@ -70,24 +70,33 @@ document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 /* scratch card */
 const cv=$('#scratch'),ctx=cv.getContext('2d'),sw=$('#sw');let done=false,down=false,last=null;
 const heart=new Path2D('M120 206 22 108A58 58 0 0 1 120 30a58 58 0 0 1 98 78z');
-function paint(){const r=(devicePixelRatio||1)*Math.max(1,cv.clientWidth/240);cv.width=240*r;cv.height=220*r;ctx.setTransform(r,0,0,r,0,0);
+const DPR=()=>Math.min(2,devicePixelRatio||1);
+function paint(){const r=DPR()*Math.max(1,cv.clientWidth/240);cv.width=240*r;cv.height=220*r;ctx.setTransform(r,0,0,r,0,0);
   const g=ctx.createRadialGradient(100,90,10,120,110,140);g.addColorStop(0,'#a3b08f');g.addColorStop(.6,'#7f8f6a');g.addColorStop(1,'#56643f');
   ctx.fillStyle=g;ctx.fill(heart);ctx.fillStyle='rgba(232,214,170,.85)';
   for(let i=0;i<260;i++){const x=Math.random()*240,y=Math.random()*220;if(ctx.isPointInPath(heart,x*r,y*r)){ctx.beginPath();ctx.arc(x,y,Math.random()*1.4+.3,0,7);ctx.fill()}}
   ctx.strokeStyle='#c7ab78';ctx.lineWidth=2;ctx.stroke(heart)}
 paint();
+/* Track scratched area on a coarse grid instead of reading canvas pixels back (that stalled phones). */
+const CELL=10,GW=24,GH=22,heartCells=new Set(),hit=new Set();
+{const r=DPR()*Math.max(1,cv.clientWidth/240);for(let gy=0;gy<GH;gy++)for(let gx=0;gx<GW;gx++)if(ctx.isPointInPath(heart,(gx+.5)*CELL*r,(gy+.5)*CELL*r))heartCells.add(gy*GW+gx)}
+function mark(a,b){const d=Math.hypot(b.x-a.x,b.y-a.y),n=Math.max(1,Math.ceil(d/4));
+  for(let i=0;i<=n;i++){const x=a.x+(b.x-a.x)*i/n,y=a.y+(b.y-a.y)*i/n;
+    for(let gy=Math.max(0,((y-17)/CELL)|0);gy<=Math.min(GH-1,((y+17)/CELL)|0);gy++)
+      for(let gx=Math.max(0,((x-17)/CELL)|0);gx<=Math.min(GW-1,((x+17)/CELL)|0);gx++){
+        const k=gy*GW+gx;if(heartCells.has(k)&&Math.hypot((gx+.5)*CELL-x,(gy+.5)*CELL-y)<17)hit.add(k)}}}
 function pos(e){const b=cv.getBoundingClientRect();return{x:(e.clientX-b.left)*240/b.width,y:(e.clientY-b.top)*220/b.height}}
-function rub(p){ctx.globalCompositeOperation='destination-out';ctx.lineWidth=34;ctx.lineCap='round';ctx.beginPath();ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.globalCompositeOperation='source-over';last=p}
-function pct(){const a=ctx.getImageData(0,0,cv.width,cv.height).data;let c=0,t=0;for(let i=3;i<a.length;i+=64){t++;if(a[i]<40)c++}return c/t}
+function rub(p){mark(last||p,p);ctx.globalCompositeOperation='destination-out';ctx.lineWidth=34;ctx.lineCap='round';ctx.beginPath();ctx.moveTo((last||p).x,(last||p).y);ctx.lineTo(p.x,p.y);ctx.stroke();ctx.globalCompositeOperation='source-over';last=p}
+function pct(){return heartCells.size?hit.size/heartCells.size:1}
 cv.addEventListener('pointerdown',e=>{if(done)return;down=true;last=null;cv.setPointerCapture(e.pointerId);rub(pos(e))});
 cv.addEventListener('pointermove',e=>{if(down&&!done)rub(pos(e))});
-const up=()=>{if(!down)return;down=false;if(!done&&pct()>.62)finish()};
+const up=()=>{if(!down)return;down=false;if(!done&&pct()>.5)finish()};
 cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up);
 cv.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();finish()}});cv.tabIndex=0;
-function finish(){done=true;cv.style.opacity=0;setTimeout(()=>cv.remove(),800);$('#save').classList.add('on');$('#scratchTitle').textContent='Our Forever Begins';burst()}
-function burst(){const s=$('#sparkle'),c=s.getContext('2d'),r=(devicePixelRatio||1)*Math.max(1,s.clientWidth/240);s.width=240*r;s.height=220*r;c.scale(r,r);
+function finish(){done=true;down=false;sw.style.touchAction='auto';cv.style.pointerEvents='none';cv.style.opacity=0;setTimeout(()=>cv.remove(),800);$('#save').classList.add('on');$('#scratchTitle').textContent='Our Forever Begins';burst()}
+function burst(){const s=$('#sparkle'),c=s.getContext('2d'),r=DPR()*Math.max(1,s.clientWidth/240);s.width=240*r;s.height=220*r;c.scale(r,r);
   const ps=Array.from({length:70},()=>({x:120,y:110,vx:(Math.random()-.5)*7,vy:Math.random()*-7-1,s:Math.random()*3+1.5,c:['#b89a62','#7f8f6a','#d9a5a0','#e8d6a8'][Math.random()*4|0]}));
-  let f=0;(function an(){c.clearRect(0,0,240,220);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;c.fillStyle=p.c;c.globalAlpha=Math.max(0,1-f/70);c.fillRect(p.x,p.y,p.s,p.s)});if(++f<70)requestAnimationFrame(an);else c.clearRect(0,0,240,220)})()}
+  let f=0;(function an(){c.clearRect(0,0,240,220);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;c.fillStyle=p.c;c.globalAlpha=Math.max(0,1-f/70);c.fillRect(p.x,p.y,p.s,p.s)});if(++f<70)requestAnimationFrame(an);else{s.width=s.height=0}})()}
 $('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of Sana Khan & Nahid Khan')+'&dates=20270330T043000Z/20270330T173000Z&location='+encodeURIComponent('The Rosewood Gardens, Motihari')+'&details='+encodeURIComponent('We can\'t wait to celebrate with you.');
 
 /* countdown */
