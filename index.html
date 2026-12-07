@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Nahid Khan &amp; Sana Khan</title>
+<meta name="claude:search" content="An interactive digital wedding invitation for phones. Guests tap a wax seal to open a sage-green envelope, curtains part to reveal the couple's names over an illustrated garden, and they scratch a heart to reveal the date. Below are a countdown, the day's schedule, venue map, pre-wedding events and gifts.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="orn" viewBox="0 0 120 14"><path d="M0 7h46M74 7h46" stroke="currentColor" stroke-width=".8"/><path d="M60 2c-3 0-5 2-5 5s2 5 5 5 5-2 5-5-2-5-5-5zm-9 5l-3-2v4zm18 0l3-2v4z" fill="currentColor"/></symbol>
+    <symbol id="leaf" viewBox="0 0 20 40"><path d="M10 0C2 10 2 28 10 40 18 28 18 10 10 0z"/></symbol>
+    <symbol id="rose" viewBox="-10 -10 20 20"><circle r="9" fill="#e9c4bd"/><circle r="6.5" fill="#dfaaa3"/><path d="M-4 0a4 4 0 0 1 8 0a3 3 0 0 1-6 0a2 2 0 0 1 4 0" fill="none" stroke="#b97c76" stroke-width="1"/></symbol>
+    <symbol id="cream" viewBox="-10 -10 20 20"><circle r="8" fill="#f8efe0"/><circle r="5.5" fill="#efe0c6"/><path d="M-3 0a3 3 0 0 1 6 0a2 2 0 0 1-4 0" fill="none" stroke="#c9b08a" stroke-width=".9"/></symbol>
+  </defs>
+</svg>
+
+<!-- ============ ENVELOPE + CURTAIN OVERLAY ============ -->
+<div id="gate" aria-label="Invitation envelope">
+  <div class="stage">
+    <div class="curtain l"></div><div class="curtain r"></div>
+    <div class="door l"></div><div class="door r"></div>
+    <button class="seal" id="seal" aria-label="Tap to open the invitation">
+      <svg viewBox="-80 -80 160 160">
+        <path id="scallop" fill="#efe1c6" stroke="#c7ab78" stroke-width="2" d=""/>
+        <circle r="50" fill="none" stroke="#c7ab78" stroke-width="1.2" stroke-dasharray="2 4"/>
+        <text y="-18" text-anchor="middle" font-family="Cormorant Garamond,serif" font-size="11" letter-spacing="3" fill="#7a6440">TAP TO OPEN</text>
+        <text y="22" text-anchor="middle" font-family="Pinyon Script,cursive" font-size="34" fill="#7a6440">N&amp;S</text>
+        <path d="M-22 34h44" stroke="#c7ab78" stroke-width="1"/>
+      </svg>
+    </button>
+    <div class="hint">YOU'RE INVITED</div>
+  </div>
+</div>
+
+<main class="card" id="card">
+<!-- ============ HERO ============ -->
+<section class="hero" id="top">
+  <svg class="valance" viewBox="0 0 480 70" aria-hidden="true">
+    <defs><linearGradient id="vg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eadbc0"/><stop offset="1" stop-color="#dcc7a4"/></linearGradient></defs>
+    <path d="M0 0h480v18c-20 0-30 40-60 40s-40-40-60-40-30 40-60 40-40-40-60-40-30 40-60 40-40-40-60-40-30 40-60 40S20 18 0 18z" fill="url(#vg)"/>
+    <path d="M0 18c20 0 30 40 60 40s40-40 60-40 30 40 60 40 40-40 60-40 30 40 60 40 40-40 60-40 30 40 60 40 40-40 60-40" fill="none" stroke="#c7ab78" stroke-width="1.5" stroke-dasharray="1 5" stroke-linecap="round"/>
+  </svg>
+  <svg class="tied l" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="#e8d8bc"/>
+    <path d="M14 0c-4 80 14 150 6 300M34 0c-6 70 0 120 -6 170M52 0c-10 50-22 100-26 160" stroke="#d2bd98" stroke-width="2" fill="none"/>
+    <ellipse cx="30" cy="172" rx="16" ry="6" fill="#c7ab78"/>
+  </svg>
+  <svg class="tied r" viewBox="0 0 100 300" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 0h70c-10 60-50 110-40 170c3 40-10 90-30 130H0z" fill="#e8d8bc"/>
+    <path d="M14 0c-4 80 14 150 6 300M34 0c-6 70 0 120 -6 170M52 0c-10 50-22 100-26 160" stroke="#d2bd98" stroke-width="2" fill="none"/>
+    <ellipse cx="30" cy="172" rx="16" ry="6" fill="#c7ab78"/>
+  </svg>
+  <div class="hero-text">
+    <p class="kicker">We're getting married</p>
+    <svg width="14" height="14" viewBox="0 0 20 18" style="color:var(--olive);margin-top:6px"><path fill="currentColor" d="M10 18 1.5 9.5A5 5 0 0 1 10 2.6a5 5 0 0 1 8.5 6.9z"/></svg>
+    <h1 class="script names">Nahid Khan</h1>
+    <p class="parents">Son of Mr. &amp; Mrs. Rajesh Mehta<br>Mumbai</p>
+    <div class="script amp">&amp;</div>
+    <h1 class="script names" style="margin-top:0">Sana Khan</h1>
+    <p class="parents">Daughter of Mr. &amp; Mrs. Anil Kapoor<br>Jaipur</p>
+  </div>
+  <svg class="garden" viewBox="0 0 480 260" aria-hidden="true">
+    <defs>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9bcb6"/><stop offset="1" stop-color="#7f9890"/></linearGradient>
+      <linearGradient id="stone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4ead8"/><stop offset="1" stop-color="#d9c7a6"/></linearGradient>
+      <g id="cyp"><ellipse cx="0" cy="0" rx="13" ry="62" fill="#4f5e3e"/><ellipse cx="-4" cy="-6" rx="6" ry="50" fill="#64754e" opacity=".8"/><rect x="-2" y="58" width="4" height="10" fill="#6b5a40"/></g>
+      <g id="bush"><circle r="20" fill="#6c7d55"/><circle cx="-14" cy="6" r="14" fill="#5d6d47"/><circle cx="15" cy="5" r="15" fill="#5d6d47"/></g>
+    </defs>
+    <path d="M0 150Q240 120 480 150V260H0z" fill="#e9dcc4"/>
+    <use href="#cyp" x="70" y="118"/><use href="#cyp" x="410" y="118"/><use href="#cyp" x="110" y="128" transform="scale(1)"/><use href="#cyp" x="370" y="128"/>
+    <!-- fountain -->
+    <ellipse cx="240" cy="214" rx="150" ry="30" fill="url(#stone)"/>
+    <ellipse cx="240" cy="208" rx="134" ry="22" fill="url(#water)"/>
+    <ellipse cx="240" cy="204" rx="120" ry="16" fill="#b9cbc5" opacity=".6"/>
+    <rect x="232" y="150" width="16" height="56" rx="4" fill="url(#stone)"/>
+    <ellipse cx="240" cy="152" rx="40" ry="9" fill="url(#stone)"/>
+    <ellipse cx="240" cy="150" rx="32" ry="6" fill="url(#water)"/>
+    <rect x="236" y="120" width="8" height="32" rx="3" fill="url(#stone)"/>
+    <path d="M240 118c-8 10-24 20-32 34M240 118c8 10 24 20 32 34" stroke="#c9dad5" stroke-width="2" fill="none" class="spray"/>
+    <circle cx="240" cy="116" r="5" fill="#efe3cc"/>
+    <!-- urns -->
+    <g transform="translate(150 178)"><path d="M-12 0h24l-4 22h-16z" fill="url(#stone)"/><use href="#bush" transform="translate(0 -12) scale(.6)"/><use href="#rose" x="-14" y="-24" width="12" height="12"/><use href="#cream" x="2" y="-30" width="11" height="11"/></g>
+    <g transform="translate(330 178)"><path d="M-12 0h24l-4 22h-16z" fill="url(#stone)"/><use href="#bush" transform="translate(0 -12) scale(.6)"/><use href="#cream" x="-12" y="-28" width="11" height="11"/><use href="#rose" x="2" y="-24" width="12" height="12"/></g>
+    <!-- foreground roses -->
+    <g transform="translate(20 230)"><use href="#bush" transform="scale(1.4)"/></g><g transform="translate(460 230)"><use href="#bush" transform="scale(1.4)"/></g>
+    <use href="#rose" x="2" y="196" width="22" height="22"/><use href="#cream" x="28" y="206" width="20" height="20"/><use href="#rose" x="38" y="226" width="18" height="18"/><use href="#cream" x="6" y="226" width="16" height="16"/>
+    <use href="#cream" x="436" y="196" width="22" height="22"/><use href="#rose" x="414" y="208" width="20" height="20"/><use href="#rose" x="452" y="226" width="18" height="18"/><use href="#cream" x="424" y="232" width="16" height="16"/>
+  </svg>
+</section>
+
+<!-- ============ WELCOME + SCRATCH ============ -->
+<section class="sec welcome reveal">
+  <svg class="orn"><use href="#orn"/></svg>
+  <p>With the blessings of our families, we are honoured to welcome you to the wedding ceremony of Nahid &amp; Sana as they begin their journey together in faith and love. We thank you for being part of this blessed occasion.</p>
+</section>
+<section class="sec reveal" id="date">
+  <h2 id="scratchTitle">Scratch to Reveal</h2>
+  <p class="muted" style="margin:0;font-size:16px">Rub the heart with your finger</p>
+  <div class="scratch-wrap" id="sw">
+    <div class="under">
+      <svg viewBox="0 0 240 220"><path d="M120 206 22 108A58 58 0 0 1 120 30a58 58 0 0 1 98 78z" fill="#fbf6ec" stroke="#c7ab78" stroke-width="1.5"/></svg>
+      <b>SAVE OUR DATE</b>
+      <span class="d">30 March</span>
+      <span class="y">2027 · Tuesday</span>
+    </div>
+    <canvas id="scratch" aria-label="Scratch card hiding the wedding date"></canvas>
+    <canvas id="sparkle"></canvas>
+  </div>
+  <a class="btn" id="save" target="_blank" rel="noopener">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>SAVE THE DATE</a>
+</section>
+
+<!-- ============ COUNTDOWN ============ -->
+<section class="sec reveal">
+  <h2>Counting Down to Forever</h2>
+  <svg class="orn"><use href="#orn"/></svg>
+  <div class="cd" id="cd" aria-live="off"></div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="sec reveal">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+  <h2>Program Timeline</h2>
+  <ol class="tl">
+    <li><strong>Guest Arrival</strong><time>30 Mar · 10:00 AM</time><p>Welcome drinks in the garden</p></li>
+    <li><strong>Baraat</strong><time>30 Mar · 10:30 AM</time><p>The groom arrives with music and dance</p></li>
+    <li><strong>Pheras</strong><time>30 Mar · 12:00 PM</time><p>The wedding ceremony by the fountain</p></li>
+    <li><strong>Wedding Lunch</strong><time>30 Mar · 2:00 PM</time><p>Courtyard dining</p></li>
+    <li style="padding-bottom:0"><strong>Reception</strong><time>30 Mar · 7:30 PM</time><p>Dinner, toasts and dancing under the stars</p></li>
+  </ol>
+</section>
+
+<!-- ============ VENUE ============ -->
+<section class="sec reveal">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 22s7-7.5 7-13a7 7 0 0 0-14 0c0 5.5 7 13 7 13z"/><circle cx="12" cy="9" r="2.5"/></svg>
+  <h2>Venue</h2>
+  <p class="venue-name">The Rosewood Gardens</p>
+  <p class="muted" style="margin:0">Motihari, Bihar</p>
+  <svg class="map" viewBox="0 0 360 200" aria-label="Illustrated map of the venue area">
+    <rect width="360" height="200" fill="#ece3cf"/>
+    <path d="M0 140c60-20 90 10 150-10s110-60 210-40v110H0z" fill="#b5c7c0"/>
+    <text x="250" y="160" font-size="12" font-style="italic" fill="#5f7a72" font-family="Cormorant Garamond,serif">Moti Jheel</text>
+    <path d="M0 60h360M120 0v200M0 100c80 0 140-30 220-30s100 20 140 20" stroke="#fbf6ec" stroke-width="8" fill="none"/>
+    <path d="M0 60h360M120 0v200" stroke="#e2d3b3" stroke-width="1" fill="none"/>
+    <rect x="160" y="20" width="60" height="32" rx="4" fill="#cfd8bd"/><rect x="250" y="16" width="80" height="34" rx="4" fill="#cfd8bd"/><rect x="20" y="10" width="80" height="40" rx="4" fill="#dcd2bb"/>
+    <g transform="translate(190 92)"><path d="M0 0c-10-14-16-22-16-30a16 16 0 0 1 32 0c0 8-6 16-16 30z" fill="#3c4630"/><circle cy="-30" r="6" fill="#f6efe2"/></g>
+  </svg>
+  <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Motihari+Bihar" target="_blank" rel="noopener">VIEW ON GOOGLE MAPS</a>
+</section>
+
+<!-- ============ PRE-WEDDING ============ -->
+<section class="sec reveal">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3l2 5 5 .5-4 3.5 1.5 5L12 14l-4.5 3 1.5-5-4-3.5L10 8z"/></svg>
+  <h2>Pre-Wedding Events</h2>
+  <div class="ev">
+    <article><div class="day"><b>28</b><span>Mar</span></div><div><h3>Mehendi</h3><p><span style="white-space:nowrap">4:00 PM</span> · Bride's family home · Wear green</p></div></article>
+    <article><div class="day"><b>29</b><span>Mar</span></div><div><h3>Haldi</h3><p><span style="white-space:nowrap">10:00 AM</span> · Poolside lawn · Wear yellow</p></div></article>
+    <article><div class="day"><b>29</b><span>Mar</span></div><div><h3>Sangeet</h3><p><span style="white-space:nowrap">7:30 PM</span> · The Courtyard · Festive glam</p></div></article>
+  </div>
+</section>
+
+<!-- ============ GIFTS ============ -->
+<section class="sec info reveal">
+  <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="9" width="18" height="12" rx="1"/><path d="M3 13h18M12 9v12M12 9c-2-4-7-4-6-1s6 1 6 1 5 2 6-1-4-3-6 1"/></svg>
+  <h2>Gifts</h2>
+  <p>Your presence is the greatest gift. If you wish to bless us further, a contribution towards our first home would be cherished.</p>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="sec foot">
+  <p class="script">Nahid &amp; Sana</p>
+  <p style="margin:4px 0 0;letter-spacing:.2em;font-size:14px">30 · 03 · 2027 · MOTIHARI</p>
+</footer>
+</main>
+<button class="music" id="mus" aria-label="Play music" aria-pressed="false" hidden>
+  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg>
+</button>
+
+<script src="script.js"></script>
+</body>
+</html>
