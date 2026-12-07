@@ -1,22 +1,22 @@
 /* VOICE: tender, formal, hushed — a keepsake, not a website
    IDEA: an embossed card in a sage envelope, opened like a stage curtain
    PICTURE: an illustrated garden with fountain, cypresses and roses under tied-back drapes
-   COLOUR and TYPE: sage #7f8f6a envelope, ivory paper, deep olive ink, antique gold; Pinyon Script + Cormorant Garamond
+   COLOUR and TYPE: sage #7f8f6a envelope, ivory paper, deep olive ink, antique gold; Great Vibes (names) + Playfair Display italic (headings) + Lora (text)
    LAYOUT: one phone-width card scrolling as a single column of calm sections */
 :root{color-scheme:light;--sage:#7f8f6a;--sage-d:#5f6e4c;--olive:#3c4630;--paper:#f6efe2;--paper2:#efe4d0;--gold:#b89a62;--rose:#d9a5a0;--ink:#3c4630;--soft:#6d6a5c;--card-w:480px;--seal:clamp(110px,36vmin,170px)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth}
-body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:#3f4a33;color:var(--ink);font:18px/1.6 "Cormorant Garamond",Georgia,serif;overflow-x:clip}
+body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;background:#3f4a33;color:var(--ink);font:17px/1.65 Lora,Georgia,serif;overflow-x:clip}
 .card{max-width:var(--card-w);margin:0 auto;background:var(--paper);min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;box-shadow:0 0 60px rgba(0,0,0,.35)}
-.script{font-family:"Pinyon Script",cursive;font-weight:400;line-height:1.05}
+.script{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.1}
 .sec{padding:48px 28px;text-align:center;position:relative}
-.sec h2{font-family:"Pinyon Script",cursive;font-weight:400;font-size:clamp(32px,10vw,40px);margin:6px 0 4px;color:var(--olive)}
+.sec h2{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-weight:500;line-height:1.25;font-size:clamp(26px,7.5vw,32px);margin:6px 0 4px;color:var(--olive)}
 .orn{display:block;margin:0 auto;width:120px;height:14px;color:var(--gold)}
 .ico{width:26px;height:26px;color:var(--gold);display:block;margin:0 auto}
 .muted{color:var(--soft)}
-.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--olive);color:#f6efe2;font:600 14px/1 "Cormorant Garamond",serif;letter-spacing:.12em;text-decoration:none;border:0;cursor:pointer}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:10px 24px;border-radius:999px;background:var(--olive);color:#f6efe2;font:600 13px/1 Lora,serif;letter-spacing:.1em;text-decoration:none;border:0;cursor:pointer}
 .btn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
-.sample{font-size:13px;color:var(--soft);font-style:italic;margin-top:14px}
+.sample{font-size:14px;color:var(--soft);font-style:italic;margin-top:14px}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}.reveal.in{opacity:1;transform:none}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
@@ -48,18 +48,18 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 .hero .tied{position:absolute;top:0;width:22%;height:62%;pointer-events:none}
 .hero .tied.l{left:0}.hero .tied.r{right:0;transform:scaleX(-1)}
 .hero-text{position:relative;z-index:2;padding:6px 34px 0}
-.kicker{font-size:20px;font-style:italic;color:var(--soft);margin:0}
+.kicker{font-size:19px;font-style:italic;color:var(--soft);margin:0}
 .names{font-size:clamp(40px,13vw,68px);color:var(--olive);margin:6px 0 0}
 .amp{font-size:40px;color:var(--gold);margin:-4px 0}
 .parents{font-size:15px;color:var(--soft);margin:2px 0 0;line-height:1.45}
 .garden{display:block;width:100%;height:auto;margin-top:8px}
 
-.welcome p{font-size:20px;font-style:italic;max-width:34ch;margin:12px auto 0}
+.welcome p{font-size:19px;font-style:italic;max-width:34ch;margin:12px auto 0}
 .scratch-wrap{position:relative;width:min(240px,78vw);aspect-ratio:240/220;margin:20px auto 8px;touch-action:none}
 .scratch-wrap .under{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;padding-top:4px}
 .scratch-wrap .under svg{position:absolute;inset:0;width:100%;height:100%}
-.under b{display:block;font-size:13px;letter-spacing:.25em;color:var(--soft);font-weight:500;position:relative}
-.under .d{font-size:30px;color:var(--olive);font-weight:600;position:relative;line-height:1.1}
+.under b{display:block;font-size:12px;letter-spacing:.2em;color:var(--soft);font-weight:500;position:relative}
+.under .d{font-size:26px;color:var(--olive);font-weight:600;position:relative;line-height:1.1}
 .under .y{font-size:18px;color:var(--soft);position:relative}
 #scratch{position:absolute;inset:0;width:100%;height:100%;cursor:grab;transition:opacity .8s}
 #save{opacity:0;transform:translateY(8px);transition:.6s;pointer-events:none}
@@ -69,14 +69,14 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 .cd{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;max-width:340px;margin:18px auto 0}
 .cd div{background:#fbf6ec;border:1px solid #e3d5b8;border-radius:10px;padding:12px 0 8px}
 .cd b{display:block;font-size:30px;font-weight:600;color:var(--olive);line-height:1;font-variant-numeric:lining-nums tabular-nums;font-feature-settings:"lnum" 1,"tnum" 1}
-.cd span{font-size:13px;color:var(--soft)}
+.cd span{font-size:14px;color:var(--soft)}
 
 .tl{list-style:none;margin:22px auto 0;padding:0;max-width:340px;text-align:left;position:relative}
 .tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;border-left:1px dashed var(--gold)}
 .tl li{position:relative;padding:0 0 22px 34px}
 .tl li::before{content:"";position:absolute;left:1px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--paper);border:2px solid var(--olive)}
-.tl strong{display:block;font-size:20px;font-weight:600}
-.tl time{font-size:15px;color:var(--gold);white-space:nowrap;font-weight:600}
+.tl strong{display:block;font-size:19px;font-weight:600}
+.tl time{font-size:14px;color:var(--gold);white-space:nowrap;font-weight:600}
 .tl p{margin:2px 0 0;font-size:16px;color:var(--soft)}
 
 .map{display:block;width:100%;max-width:360px;margin:18px auto;border-radius:14px;box-shadow:0 8px 20px rgba(80,70,40,.15)}
@@ -85,8 +85,8 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 .ev{display:grid;gap:12px;margin-top:18px;text-align:left}
 .ev article{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;background:#fbf6ec;border:1px solid #e3d5b8;border-radius:12px;padding:14px}
 .ev .day{text-align:center;border-right:1px solid #e3d5b8;padding-right:10px;line-height:1.1}
-.ev .day b{display:block;font-size:26px;color:var(--olive)}.ev .day span{font-size:13px;color:var(--soft)}
-.ev h3{margin:0;font-size:20px;font-weight:600}.ev p{margin:0;font-size:16px;color:var(--soft)}
+.ev .day b{display:block;font-size:26px;color:var(--olive)}.ev .day span{font-size:14px;color:var(--soft)}
+.ev h3{margin:0;font-size:19px;font-weight:600}.ev p{margin:0;font-size:16px;color:var(--soft)}
 
 .info p{max-width:34ch;margin:6px auto 0;font-size:17px}.info+.info{padding-top:0}
 
@@ -105,7 +105,7 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
   .amp{font-size:34px}
   .parents{font-size:14px}
   .welcome p{font-size:18px}
-  .cd{gap:6px}.cd div{padding:10px 0 6px}.cd b{font-size:24px}.cd span{font-size:12px}
+  .cd{gap:6px}.cd div{padding:10px 0 6px}.cd b{font-size:24px}.cd span{font-size:12.5px}
   .tl li{padding-left:30px}.tl strong{font-size:18px}
   .ev article{grid-template-columns:46px minmax(0,1fr);gap:10px;padding:12px}
   .ev .day b{font-size:22px}
@@ -117,16 +117,16 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
 /* Tablets, phones in landscape, small laptops */
 @media (min-width:700px){
   :root{--card-w:720px}
-  body{font-size:19px}
+  body{font-size:18px}
   .sec{padding:64px 56px}
   .hero-text{padding:10px 60px 0}
   .kicker{font-size:22px}
   .names{font-size:clamp(72px,10vw,92px)}
   .amp{font-size:48px}
   .parents{font-size:16px}
-  .sec h2{font-size:48px}
+  .sec h2{font-size:38px}
   .orn{width:150px}
-  .welcome p{font-size:22px;max-width:40ch}
+  .welcome p{font-size:20px;max-width:40ch}
   .scratch-wrap{width:280px}
   .cd{max-width:460px;gap:14px}.cd div{padding:16px 0 10px}.cd b{font-size:38px}.cd span{font-size:14px}
   .tl{max-width:460px}
@@ -145,7 +145,7 @@ body{margin:0;font-variant-numeric:lining-nums;font-feature-settings:"lnum" 1;ba
   .card{margin:40px auto;min-height:0;border-radius:8px}
   .sec{padding:76px 96px}
   .names{font-size:100px}
-  .sec h2{font-size:54px}
+  .sec h2{font-size:42px}
 }
 
 /* Short landscape screens (phones turned sideways) */
