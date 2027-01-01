@@ -1,6 +1,6 @@
 {
 const $=s=>document.querySelector(s);
-const WEDDING=new Date('2027-03-30T10:00:00+05:30');
+const WEDDING=new Date('2027-03-30T19:00:00+05:30');
 
 /* scalloped seal */
 let d='';const N=16;for(let i=0;i<=N*2;i++){const a=i/(N*2)*Math.PI*2,r=i%2?72:62;d+=(i?'L':'M')+(Math.cos(a)*r).toFixed(1)+' '+(Math.sin(a)*r).toFixed(1)}
@@ -97,7 +97,7 @@ function finish(){done=true;down=false;sw.style.touchAction='auto';cv.style.poin
 function burst(){const s=$('#sparkle'),c=s.getContext('2d'),r=DPR()*Math.max(1,s.clientWidth/240);s.width=240*r;s.height=220*r;c.scale(r,r);
   const ps=Array.from({length:70},()=>({x:120,y:110,vx:(Math.random()-.5)*7,vy:Math.random()*-7-1,s:Math.random()*3+1.5,c:['#b89a62','#7f8f6a','#d9a5a0','#e8d6a8'][Math.random()*4|0]}));
   let f=0;(function an(){c.clearRect(0,0,240,220);ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.22;c.fillStyle=p.c;c.globalAlpha=Math.max(0,1-f/70);c.fillRect(p.x,p.y,p.s,p.s)});if(++f<70)requestAnimationFrame(an);else{s.width=s.height=0}})()}
-$('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of Sana Khan & Nahid Jamal Khan')+'&dates=20270330T043000Z/20270330T173000Z&location='+encodeURIComponent('3a Hilton, Rajendra Nagar / Azad Bagh, Near Goldy Press, NH-28A, Motihari-845401, Bihar')+'&details='+encodeURIComponent('We can\'t wait to celebrate with you.');
+$('#save').href='https://calendar.google.com/calendar/render?action=TEMPLATE&text='+encodeURIComponent('Wedding of Sana Khan & Nahid Jamal Khan')+'&dates=20270330T133000Z/20270330T180000Z&location='+encodeURIComponent('3a Hilton, Rajendra Nagar / Azad Bagh, Near Goldy Press, NH-28A, Motihari-845401, Bihar')+'&details='+encodeURIComponent('We can\'t wait to celebrate with you.');
 
 /* countdown */
 const cd=$('#cd');
